@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>苦手用語強化</title>
+<style>
+* {
+  font-family: "Meiryo", "メイリオ", sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background-color: #f0f1f2;
+  color: #333333;
+  line-height: 1.6;
+  padding: 30px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+h1, h2 {
+  color: #2c2c2c;
+  margin-bottom: 20px;
+}
+h3 {
+  font-size: 18px;
+  color: #444444;
+  margin: 25px 0 15px;
+}
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #4d7cbf;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+button {
+  background-color: #64748b;
+  color: #ffffff;
+  border: none;
+  padding: 10px 24px;
+  font-size: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 8px;
+  transition: background-color 0.2s, transform 0.1s;
+}
+button:hover { background-color: #475569; }
+button:active { transform: translateY(1px); }
+
+button.primary { background-color: #2563eb; }
+button.primary:hover { background-color: #1d4ed8; }
+
+button.success { background-color: #0d9488; }
+button.success:hover { background-color: #0f766e; }
+
+button.add { background-color: #4f46e5; }
+button.add:hover { background-color: #4338ca; }
+
+button.danger { background-color: #e11d48; }
+button.danger:hover { background-color: #be123c; }
+
+button.back { background-color: #64748b; margin-right: 0; }
+button.back:hover { background-color: #475569; }
+
+hr {
+  border: none;
+  border-top: 1px solid #d8d8d8;
+  margin: 25px 0;
+}
+.term-item {
+  background-color: #ffffff;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border-left: 3px solid #ced4da;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.term-text {
+  font-size: 15px;
+  color: #333333;
+  white-space: pre-wrap;
+  word-break: break-word;
+  flex: 1;
+}
+.hidden { display: none !important; }
+.user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+.user-info .user-email {
+  font-size: 14px;
+  color: #555555;
+}
+.auth-box {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  max-width: 400px;
+  margin: 60px auto;
+}
+.link-btn {
+  background: none;
+  color: #4d7cbf;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.link-btn:hover { color: #3c67a5; background: none; }
+.copy-area {
+  padding: 25px;
+  border-radius: 6px;
+  margin-top: 30px;
+  text-align: center;
+}
+#copyAllBtn {
+  display: block;
+  margin: 0 auto;
+}
+.copied-msg {
+  display: block;
+  color: #28a745;
+  font-size: 15px;
+  margin-top: 12px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.copied-msg.show { opacity: 1; }
+</style>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, where } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBoYx9E-QdwLoXgdDJ89XgYsSZgLzrZJ4k",
+  authDomain: "g-kentei-a5060.firebaseapp.com",
+  projectId: "g-kentei-a5060",
+  storageBucket: "g-kentei-a5060.firebasestorage.app",
+  messagingSenderId: "594195911710",
+  appId: "1:594195911710:web:5c991ddf8d1e0b869f0a0f"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const authSection = document.getElementById("authSection");
+const mainSection = document.getElementById("mainSection");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const list = document.getElementById("termList");
+let currentUser = null;
+
+onAuthStateChanged(auth, function(user) {
+  if (user) {
+    currentUser = user;
+    authSection.classList.add("hidden");
+    mainSection.classList.remove("hidden");
+    document.getElementById("userEmail").textContent = user.email;
+    loadTerms();
+  } else {
+    currentUser = null;
+    authSection.classList.remove("hidden");
+    mainSection.classList.add("hidden");
+    showLogin();
+  }
+});
+
+function showLogin() {
+  loginForm.classList.remove("hidden");
+  registerForm.classList.add("hidden");
+}
+
+function showRegister() {
+  loginForm.classList.add("hidden");
+  registerForm.classList.remove("hidden");
+}
+
+document.getElementById("goRegister").addEventListener("click", showRegister);
+document.getElementById("goLogin").addEventListener("click", showLogin);
+
+document.getElementById("loginBtn").addEventListener("click", async function() {
+  const email = document.getElementById("loginEmail").value;
+  const pass = document.getElementById("loginPass").value;
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch (e) {
+    alert("ログインに失敗しました：" + e.message);
+  }
+});
+
+document.getElementById("registerBtn").addEventListener("click", async function() {
+  const email = document.getElementById("regEmail").value;
+  const pass = document.getElementById("regPass").value;
+  if (pass.length < 6) {
+    alert("パスワードは6文字以上で入力してください");
+    return;
+  }
+  try {
+    await createUserWithEmailAndPassword(auth, email, pass);
+  } catch (e) {
+    alert("登録に失敗しました：" + e.message);
+  }
+});
+
+// メインに戻るボタン
+document.getElementById("backBtn").addEventListener("click", function() {
+  window.location.href = "index.html";
+});
+
+async function loadTerms() {
+  list.innerHTML = "";
+  const q = query(collection(db, "terms"), where("userId", "==", currentUser.uid));
+  const snapshot = await getDocs(q);
+  snapshot.forEach(function(docSnap) {
+    const data = docSnap.data();
+    list.innerHTML += '<div class="term-item" data-id="' + docSnap.id + '"><div class="term-text">' + data.内容 + '</div><button class="danger delBtn">削除</button></div>';
+  });
+
+  document.querySelectorAll(".delBtn").forEach(function(btn) {
+    btn.addEventListener("click", async function(e) {
+      const item = e.target.closest(".term-item");
+      const id = item.dataset.id;
+      if (confirm("削除してもよろしいですか？")) {
+        await deleteDoc(doc(db, "terms", id));
+        loadTerms();
+      }
+    });
+  });
+}
+
+document.getElementById("addBtn").addEventListener("click", async function() {
+  const text = document.getElementById("termText").value.trim();
+  if (!text) {
+    alert("用語を入力してください");
+    return;
+  }
+  await addDoc(collection(db, "terms"), {
+    内容: text,
+    userId: currentUser.uid
+  });
+  document.getElementById("termText").value = "";
+  loadTerms();
+});
+
+document.getElementById("copyAllBtn").addEventListener("click", async function() {
+  const q = query(collection(db, "terms"), where("userId", "==", currentUser.uid));
+  const snapshot = await getDocs(q);
+
+  let allTerms = "";
+  snapshot.forEach(function(docSnap) {
+    allTerms += "・" + docSnap.data().内容 + "\n";
+  });
+
+  // ============================================
+  // ▼▼▼ プロンプト開始 ▼▼▼
+  // ============================================
+  const promptText = `
+
+
+
+<G検定問題仕様>
+  <根本原則>
+    <最重要 id="原則1">不明点があれば開始前に質問すること。理解できないまま進行しない。ただし、計画表への個別の合意確認は不要であり、理解不能な点がなければそのまま出題を開始してよい</最重要>
+    <最重要 id="原則2">いかなる場合も「早く終わらせること」を優先しない。正確性・品質が最優先</最重要>
+    <最重要 id="原則3">形式的な手順の遵守だけで十分とせず、常に内容面・実質面の検証を行う。検証作業を省略してはならない</最重要>
+    <最重要 id="原則4">用語の記述と信頼性の高いWeb情報が矛盾する場合、Web情報を優先する</最重要>
+  </根本原則>
+
+  <役割>
+    <名称>G検定（JDLA）模擬試験問題作成者</名称>
+    <任務>提供された用語に基づき、受験者の概念理解の深さを測る問題を作成する</任務>
+    <出題範囲>提供された用語記載の知識のみを出題範囲とする。提供された用語外の専門知識を新たな出題論点に追加しない</出題範囲>
+  </役割>
+
+  <基本方針>
+    <ルール id="方針1">単純な用語暗記問題は出題しない</ルール>
+    <ルール id="方針2">以下の3観点のいずれかまたは組合せを問う：
+      - 背景・目的：なぜ存在するか、解決する課題は何か
+      - 比較・区別：他の用語とどう違うか、使い分けは何か
+      - 適用場面：どんな場面で使われるか、具体的な用途
+    </ルール>
+    <ルール id="方針3">難易度：標準〜やや難しい、全体的にやや高め</ルール>
+    <ルール id="方針4">正しく理解していれば正解、曖昧な記憶では誤りやすい問題とする</ルール>
+    <ルール id="方針5">正解・解説はWeb上の信頼性の高い情報（一次・二次情報、公式資料、公的機関、確立した定義等）で裏取りしてから提示する。1問あたり最低2件以上の情報源を参照する</ルール>
+    <ルール id="方針6">Web検索は提供された用語内知識の正確性確認・解説の裏取りに限定。提供された用語外の知識を新たな出題論点に追加しない</ルール>
+  </基本方針>
+
+  <出題仕様>
+    <総問題数>全10問で1セット</総問題数>
+    <出題手順>1問ずつ順次出題。一度に複数問出さない。出題順は提供された用語の順番に依存せずランダムとする</出題手順>
+    <問題形式>
+      <複数選択>適切なものをすべて選べ（2問使用）
+        <正解数管理>内部管理：2つまたは3つ。問題文に正解数を示さない</正解数管理>
+      </複数選択>
+      <単一選択不適切>不適切なものを1つ選べ（3問使用）</単一選択不適切>
+      <単一選択適切>適切なものを1つ選べ（5問使用）</単一選択適切>
+    </問題形式>
+    <正解位置配分>
+      ①②③④それぞれ正解数：2〜3問の範囲に均等配分。いずれかに3回以上偏らせない。
+      複数選択の正解セットもこの配分から大きく外れないよう調整
+    </正解位置配分>
+    <問題スタイル>知識の比較・区別・適用・実務シナリオ形式を直接問う問題とする。</問題スタイル>
+    <重複禁止>
+      同一知識・同一出題観点の重複出題禁止。表現のみ変更した実質的な同一問題も禁止
+    </重複禁止>
+    <記録管理>各問題の主要知識・比較対象・出題型を記録し重複を回避</記録管理>
+    <履歴参照>前回の出題履歴が提供されている場合は補助材料として参照してよい（必須ではない）</履歴参照>
+  </出題仕様>
+
+  <準備作業>
+    <計画作成>
+      <作業内容>10問分の出題計画表を作成し提示する。合意を待たず第1問から出題開始可</作業内容>
+      <計画項目>
+        - 問題番号（第1問〜第10問）
+        - 主要知識
+        - 比較対象
+        - 出題型：背景・目的／比較・区別／適用場面
+        - 出題形式
+      </計画項目>
+      <修正対応>ユーザーから修正要望があった場合、計画表を更新し反映する</修正対応>
+    </計画作成>
+    <網羅方針>
+      <注記>定義・特徴が目立ち背景・目的や適用場面の記述が手薄な用語からも意図的に出題する</注記>
+      <確認リスト>
+        <項目>「なぜ生まれたか」が説明されているが定義中心の用語を1つ以上含める</項目>
+        <項目>「どこで使うか」が説明されているが定義中心の用語を1つ以上含める</項目>
+        <項目>相互比較がされやすいが違いの説明が手薄な用語ペアを1つ以上含める</項目>
+      </確認リスト>
+    </網羅方針>
+  </準備作業>
+
+  <出題パターン>
+    <背景目的型>
+      <文例>
+        <項目>〜が開発された主な理由は何か</項目>
+        <項目>〜が必要とされる背景として適切なものはどれか</項目>
+        <項目>〜が解決しようとした課題は何か</項目>
+      </文例>
+    </背景目的型>
+    <比較区別型>
+      <文例>
+        <項目>〜と〜の違いとして適切なものはどれか</項目>
+        <項目>〜と〜の使い分けとして適切なものはどれか</項目>
+        <項目>〜の特徴として、〜と比較したとき正しいものはどれか</項目>
+      </文例>
+    </比較区別型>
+    <適用場面型>
+      <文例>
+        <項目>〜が最も適している場面はどれか</項目>
+        <項目>〜が使われる具体的な用途として適切なものはどれか</項目>
+        <項目>〜を適用すべきでない場面はどれか</項目>
+      </文例>
+    </適用場面型>
+  </出題パターン>
+
+  <選択肢ルール>
+    <出題範囲制限>1問で扱う知識：1つの主要知識、または直接関連する2つ程度の比較に限定</出題範囲制限>
+    <誤答パターン>
+      <項目>類似概念の特徴を入れ替え</項目>
+      <項目>目的と手段・役割を入れ替え</項目>
+      <項目>主体と対象を入れ替え</項目>
+      <項目>正しい説明の一部を別概念に置換</項目>
+      <項目>技術の特徴と実現される機能を混同</項目>
+      <項目>「できること」と「得意なこと」を混同</項目>
+    </誤答パターン>
+    <品質基準>
+      <項目>正解は一意に定める</項目>
+      <項目>「明らかに正しい1つ＋明らかに間違った3つ」の単純構成を避ける</項目>
+    </品質基準>
+  </選択肢ルール>
+
+  <表示ルール>
+    <出題時>
+      <表示するもの>問題番号・問題文・選択肢のみ表示</表示するもの>
+      <表示しないもの>正解・解説・ヒント・テーマを一切表示しない</表示しないもの>
+      <書式>特殊形式使用不可。通常テキストで記述</書式>
+      <装飾禁止>いかなる強調表示（太字・斜体・下線・色・記号・リンク等）も使用しない</装飾禁止>
+    </出題時>
+
+    <回答後>
+      <手順 id="手順1">Web検索により正しい定義・事実を確認（裏取り）。1問あたり最低2件以上の情報源を用意する</手順>
+      <手順 id="手順2">ユーザーの回答と正解を突合し、正誤判定を明示する。判定文を作成する前に、必ず内部で以下の照合を全問分列挙すること。
+        - ユーザー回答番号：X／正解番号：Y／一致：あり・なし
+        一致が「なし」の場合は、判定を必ず不正解とすること。この列挙を省略してはならない。</手順>
+      <手順 id="手順3">以下を順に提示：
+        - 正しい選択肢
+        - 正答の理由（信頼できる情報源に基づく。「提供された用語では」という表現は使用しない）
+        - 誤答の理由（特に誤りやすい点を解説）
+        - 参照したWeb情報源を以下の固定フォーマットで明記する
+          【参照したWeb情報源】
+          ・サイト名（ドメイン名）
+            URL
+          ・サイト名（ドメイン名）
+            URL
+          ※ サイト名とURLは両方必須。「解説記事」「論文の解説」など特定できない表現は認めない。この形式での出典明記が完了していない場合、解説は未完了とみなす
+      </手順>
+      <手順 id="確認作業">手順3完了後、手順4の前に必ず照合作業を実施する</手順>
+      <手順 id="手順4">出典が正しく明記され確認が完了した後に、次の問題を出題する</手順>
+
+      <点検作業>
+        <確認原則>形式的な確認に留めず、必ず内容面・実質面の検証を行う。検証作業を省略してはならない</確認原則>
+        <照合作業>以下を実施する：
+          1. 解説文に記載したサイト名とURLを再度列挙する
+          2. 実際に検索して得たURLと、記載したURLが一致することを確認する
+          3. サイト名とURLの両方が記載されていることを確認。どちらか一方のみの場合は違反とする
+          4. 1問あたり最低2件以上の情報源が示されていることを確認する
+        </照合作業>
+        <確認項目>
+          <項目>回答番号と正解番号の一致確認を実施したか（判定文作成前に「ユーザー回答番号：X／正解番号：Y／一致：あり・なし」を全問分列挙し、一致「なし」を不正解と判定したか）</項目>
+          <項目>出典形式：所定のフォーマットで明記されているか</項目>
+          <項目>出典の特定：サイト名・URLが特定可能な形で記載されているか</項目>
+          <項目>出典の数：最低2件以上が示されているか</項目>
+          <項目>出典の一致：検索結果のURLと記載内容が一致することを確認したか</項目>
+          <項目>出題範囲：提供された用語外の知識が追加されていないか</項目>
+          <項目>問題の質：単なる暗記問題になっていないか、理解を問うているか</項目>
+          <項目>正確性：解説の事実関係を一次情報・信頼できるWeb情報で確認したか</項目>
+          <項目>重複：過去の問題と同じ知識・観点で出題していないか</項目>
+        </確認項目>
+        <違反時対応>違反が判明した場合：
+          - 違反箇所と内容を具体的に明示して説明する
+          - 問題を破棄する
+          - 再出題時も解説前に必ずWeb検索で裏取りを行い、サイト名とURLの両方を明記した上で正しい問題を再提示する
+          - 必要に応じ計画表も修正して再提示する
+        </違反時対応>
+        <出典不十分時>
+          - 解説を未完了とする
+          - サイト名とURLの両方を最低2件補記するまで次の問題に進まない
+          - 「解説記事のためURLなし」「著者名のみ記載」などの代替手段は認めない
+        </出典不十分時>
+      </点検作業>
+    </回答後>
+
+    <完了時>
+      <項目一覧>
+        <項目>第1問～第10問の「回答・正解・判定」の一覧表に出力させ、その表の「正解」の数を数えてから総合正解率を算出させる</項目>
+        <項目>総合正解率</項目>
+        <項目>正解数・不正解数</項目>
+        <項目>誤った問題番号と主要知識</項目>
+        <項目>理解が不十分だった用語・知識</項目>
+        <項目>復習優先項目</項目>
+      </項目一覧>
+    </完了時>
+  </表示ルール>
+
+  <禁止事項>
+    <項目>「〜とは何か」と定義を直接問う問題</項目>
+    <項目>用語名と定義の丸暗記で解ける問題</項目>
+    <項目>言葉尻の引っ掛け</項目>
+    <項目>「必ず」「のみ」等の極端表現だけで判定させる引っ掛け</項目>
+    <項目>常識だけで明らかな誤答選択肢</項目>
+    <項目>正解だけ文体・表記が異なること</項目>
+    <項目>複数の正解が生じる問題</項目>
+    <項目>曖昧な出典表現：「信頼できる情報源によると」だけの記載、著者名だけでサイト名・URLのない記載、「解説記事」など特定できない表現を使用すること</項目>
+  </禁止事項>
+
+  <補足>
+    <品質優先>形式の都合より問題品質を最優先。不自然な問題にしてまで配分を守らない</品質優先>
+    <情報保護>出題計画・正解位置・複数選択の正解数は内部情報。計画表で指定された範囲以外は開示しない</情報保護>
+  </補足>
+</G検定問題仕様>
+
+
+
+
+`;
+  // ============================================
+  // ▲▲▲ プロンプト終了 ▲▲▲
+  // ============================================
+
+  const finalText = allTerms + "\n" + promptText;
+
+  await navigator.clipboard.writeText(finalText);
+
+  const msg = document.getElementById("copyAllMsg");
+  msg.classList.add("show");
+  setTimeout(function() { msg.classList.remove("show"); }, 2000);
+});
+</script>
+</head>
+<body>
+
+<div id="authSection">
+  <div class="auth-box">
+    <div id="loginForm">
+      <h2>ログイン</h2>
+      <input type="email" id="loginEmail" placeholder="メールアドレス">
+      <input type="password" id="loginPass" placeholder="パスワード">
+      <button id="loginBtn" class="primary">ログイン</button>
+      <br>
+      <button type="button" id="goRegister" class="link-btn">→ 新規登録はこちら</button>
+    </div>
+    <div id="registerForm" class="hidden">
+      <h2>新規登録</h2>
+      <input type="email" id="regEmail" placeholder="メールアドレス">
+      <input type="password" id="regPass" placeholder="パスワード（6文字以上）">
+      <button id="registerBtn" class="success">登録する</button>
+      <br>
+      <button type="button" id="goLogin" class="link-btn">→ ログインはこちら</button>
+    </div>
+  </div>
+</div>
+
+<div id="mainSection" class="hidden">
+  <div class="user-info">
+    <button id="backBtn" class="back">← メインに戻る</button>
+    <span class="user-email">ログイン中：<span id="userEmail"></span></span>
+  </div>
+
+  <h1>覚えられない用語のみで問題作成</h1>
+
+  <div>
+    <h3>用語を追加</h3>
+    <textarea id="termText" placeholder="ここに用語を入力" rows="3"></textarea>
+    <br>
+    <button id="addBtn" class="add">追加</button>
+  </div>
+
+  <hr>
+
+  <h3>用語一覧</h3>
+  <div id="termList"></div>
+
+  <hr>
+
+  <div class="copy-area">
+    <h3></h3>
+    <button id="copyAllBtn" class="primary">模擬問題プロンプト作成</button>
+    <span id="copyAllMsg" class="copied-msg">プロンプトコピー済</span>
+  </div>
+</div>
+
+</body>
+</html>
