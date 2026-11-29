@@ -63,8 +63,27 @@ button.add:hover { background-color: #4338ca; }
 button.danger { background-color: #e11d48; }
 button.danger:hover { background-color: #be123c; }
 
-button.back { background-color: #64748b; margin-right: 0; }
-button.back:hover { background-color: #475569; }
+/* メインに戻るボタン */
+.user-info .back {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid #b8b8b8;
+  background: #e6e6e6;
+  color: #374b46;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.2;
+  transition: 0.2s;
+  vertical-align: middle;
+  margin-right: 0;
+}
+.user-info .back:hover {
+  background: #d9d9d9;
+}
+.user-info .back:active {
+  transform: scale(0.97);
+}
 
 hr {
   border: none;
