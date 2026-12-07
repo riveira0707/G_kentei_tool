@@ -3586,15 +3586,28 @@ CycleGAN <br>
 </div>
 
 <div class="term-block" data-title="Diffusion Model">
-Diffusion Model <br>
+Diffusion Model（拡散モデル） ★★★★★<br>
 2020年以降生成AI現主流 Stable Diffusion根幹 GAN超え<br>
-①拡散：画像に徐々にノイズ付加 x0→xT完全ノイズ<br>
-②逆拡散：ノイズから徐々に除去し画像生成 U-Netで予測<br>
-長所：安定 高品質 多様 モード崩壊なし 短所：数十ステップで遅い<br>
+①順方向過程（forward process／拡散過程）：画像に徐々にノイズ付加 x0→xT完全ノイズ<br>
+②逆方向過程（reverse process／逆拡散過程）：ノイズから徐々に除去し画像生成 U-Netで予測<br>
+長所：安定 高品質 多様 モード崩壊なし 短所：多ステップで遅い<br>
 試験：現主流はDiffusion<br>
 補足：モード崩壊とは生成結果が特定パターンに偏る現象<br>
-Diffusion Modelはこれが起きにくく多様な生成が可能
+Diffusion Modelはこれが起きにくく多様な生成が可能<br>
+関連：基本形はDDPM／代表モデルはStable Diffusion
 </div>
+
+<div class="term-block" data-title="DDPM">
+DDPM（ノイズ除去拡散確率モデル／Denoising Diffusion Probabilistic Models） ★★★★<br>
+2020年 ホー(Ho)氏らが発表 拡散モデルが主流になるきっかけ<br>
+順方向：ガウスノイズを少しずつ加える（T≒1000ステップ）<br>
+逆方向：各ステップで加えられたノイズをU-Netが予測し除去<br>
+学習：「加えたノイズ」と「予測ノイズ」の誤差を小さくする<br>
+課題：画像そのものを扱うため計算が重く、生成に約1000ステップ必要<br>
+改良：DDIM（ステップ削減）／潜在拡散モデル（LDM：圧縮した潜在空間で拡散して高速化。Stable Diffusionが採用）<br>
+試験：Diffusion Modelの元祖・基本形。順方向（ノイズ付加）→逆方向（ノイズ除去）で答える
+</div>
+
 
 <div class="term-block" data-title="NeRF">
 NeRF <br>
