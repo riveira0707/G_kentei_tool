@@ -1025,7 +1025,7 @@ AUC：ROC曲線下の面積。1に近いほど良いモデル、0.5はランダ�
 <div class="term-block" data-title="平均二乗誤差 MSE">
 平均二乗誤差 MSE <br>
 定義：(予測−正解)の2乗の平均<br>
-特徴：外れ値に弱い（大きな誤差を強く罰する）<br>
+特徴：外れ値に弱い（影響を受けやすい。大きな誤差を強く罰する）<br>
 注意：単位が元の値の2乗になる
 </div>
 
@@ -1039,12 +1039,12 @@ AUC：ROC曲線下の面積。1に近いほど良いモデル、0.5はランダ�
 <div class="term-block" data-title="平均絶対値誤差 MAE">
 平均絶対値誤差 MAE <br>
 定義：(予測−正解)の絶対値の平均<br>
-特徴：外れ値に強い。MAEを最小化すると中央値に対応（MSEは平均に対応）<br>
+特徴：外れ値に強い（影響を受けにくい。）MAEを最小化すると中央値に対応（MSEは平均に対応）<br>
 注意：誤差0の点で微分できない
 </div>
 
 <div class="term-block" data-title="赤池情報量規準 AIC">
-赤池情報量規準 AIC <br>
+ AIC（赤池情報量規準） <br>
 提唱：赤池弘次<br>
 定義：−2×対数尤度＋2×パラメータ数<br>
 特徴：小さいほど良いモデル。予測精度重視<br>
@@ -1052,7 +1052,7 @@ AUC：ROC曲線下の面積。1に近いほど良いモデル、0.5はランダ�
 </div>
 
 <div class="term-block" data-title="ベイズ情報量規準 BIC">
-ベイズ情報量規準 BIC <br>
+ BIC（ベイズ情報量規準） <br>
 提唱：シュワルツ（Schwarz）。シュワルツ情報量規準とも呼ぶ<br>
 定義：−2×対数尤度＋log(n)×パラメータ数<br>
 特徴：データ数が多いとAICよりペナルティが大きく、単純なモデルが選ばれやすい<br>
@@ -1180,7 +1180,7 @@ Leaky ReLU関数 <br>
 </div>
 
 <div class="term-block" data-title="カルバック・ライブラー情報量 KL">
-カルバック・ライブラー情報量 KL <br>
+ KLダイバージェンス（カルバック・ライブラー情報量） <br>
 人名：カルバック（Kullback）、ライブラー（Leibler）<br>
 定義：2つの確率分布の違いを測る指標<br>
 用途：VAE、情報理論で使用<br>
@@ -1795,7 +1795,7 @@ RNN・Transformer→レイヤー正規化<br>
 </div>
 
 <div class="term-block" data-title="グローバルアベレージプーリング GAP">
-グローバルアベレージプーリング GAP <br>
+ GAP（グローバルアベレージプーリング） <br>
 定義：特徴マップ全体の平均を取る<br>
 効果：全結合層の代わり、パラメータ削減<br>
 用途：ResNetなどで最終層で使用、過学習抑制<br>
@@ -1837,7 +1837,7 @@ RNN・Transformer→レイヤー正規化<br>
 </div>
 
 <div class="term-block" data-title="リカレントニューラルネットワーク RNN">
-リカレントニューラルネットワーク RNN <br>
+ RNN（リカレントニューラルネットワーク） <br>
 定義：回帰結合層を含むネットワークの総称<br>
 仕組み：時刻tの出力が時刻t+1の入力に使われる<br>
 過去の情報を隠れ状態に保持<br>
@@ -1901,7 +1901,7 @@ BPTT <br>
 </div>
 
 <div class="term-block" data-title="双方向RNN Bidirectional RNN">
-双方向RNN Bidirectional RNN <br>
+双方向RNN （Bidirectional RNN） <br>
 定義：過去→未来と未来→過去の2方向から学習<br>
 効果：前後の文脈両方活用、精度向上<br>
 例：「銀行」という単語、前が「川の」なら土手<br>
@@ -2101,7 +2101,7 @@ AEを積み重ねる<br>
 </div>
 
 <div class="term-block" data-title="変分オートエンコーダ VAE">
-変分オートエンコーダ VAE  <br>
+ VAE （変分オートエンコーダ） <br>
 生成モデルとしてのAE<br>
 通常AE：潜在空間はただの数値<br>
 VAE：潜在空間を確率分布(正規分布)にする<br>
@@ -2147,7 +2147,7 @@ InfoVAEは潜在変数とデータの相互情報量を大きくし<br>
 
 
 <div class="term-block" data-title="データ拡張とは">
-データ拡張とは <br>
+データ拡張 <br>
 Data Augmentation<br>
 データを水増しして過学習を防ぐ<br>
 画像とテキストで手法が違うのが試験ポイント<br>
@@ -2370,7 +2370,7 @@ Things：数えられるもの（人、車、犬）→ インスタンスとし�
 </div>
 
 <div class="term-block" data-title="姿勢推定">
-姿勢推定 / OpenPose <br>
+姿勢推定  <br>
 定義：人の関節位置を推定するタスク、人体姿勢推定 Human Pose Estimation<br>
 入力：画像または動画 / 出力：関節の2D/3D座標<br>
 例：肩、肘、手首、腰、膝、足首など18点など<br>
@@ -2388,7 +2388,7 @@ Things：数えられるもの（人、車、犬）→ インスタンスとし�
 </div>
 
 <div class="term-block" data-title="AlexNet">
-AlexNet 2012 <br>
+AlexNet  <br>
 位置づけ：深層学習ブームの火付け役、ILSVRC 2012圧勝、SIFT＋SVM時代を終わらせた<br>
 構成：8層、5畳み込み＋3全結合<br>
 誤り率：Top 5 15.3%（前年25.8%から劇的改善）<br>
@@ -2404,7 +2404,7 @@ AlexNet 2012 <br>
 </div>
 
 <div class="term-block" data-title="VGG">
-VGG 2014 <br>
+VGG  <br>
 開発：オックスフォード（Oxford）VGG<br>
 構成：16層 VGG16、19層 VGG19、全て3×3の畳み込みを積み重ね<br>
 なぜ3×3？<br>
@@ -2434,7 +2434,7 @@ GoogLeNet  <br>
 </div>
 
 <div class="term-block" data-title="ResNet">
-ResNet 2015 <br>
+ResNet  <br>
 開発：マイクロソフト（Microsoft）ヒー（He）ら、ILSVRC 2015優勝、最重要・最頻出<br>
 成果：152層を実現、100層超を初めて可能にした<br>
 核心：スキップ結合、残差学習<br>
@@ -2454,7 +2454,7 @@ ResNet：y = F(x)＋x、残差F(x)を学習<br>
 
 
 <div class="term-block" data-title="DenseNet">
-DenseNet 2017 <br>
+DenseNet  <br>
 位置づけ：ResNetの発展版<br>
 違い：ResNetは足し算、DenseNetは連結<br>
 仕組み：前方の全層を後方の全層へ連結<br>
@@ -2476,7 +2476,7 @@ Wide ResNet <br>
 </div>
 
 <div class="term-block" data-title="SENet">
-SENet 2017優勝 <br>
+SENet  <br>
 位置づけ：ILSVRC 2017優勝、Attentionの先駆け<br>
 核心：チャネルの重要度をAttentionで重み付け<br>
 手順：<br>
@@ -2492,7 +2492,7 @@ SENet 2017優勝 <br>
 </div>
 
 <div class="term-block" data-title="EfficientNet">
-EfficientNet 2019 <br>
+EfficientNet  <br>
 開発：グーグル（Google）、効率最強、2019<br>
 問題点：従来は幅・深さ・解像度のいずれかだけを拡大していた<br>
 核心：複合スケーリング、幅w・深さd・解像度rを同時に拡大、係数φで一括制御<br>
@@ -2530,7 +2530,7 @@ MnasNet <br>
 </div>
 
 <div class="term-block" data-title="ViT">
-ViT 2020 <br>
+ViT  <br>
 開発：グーグル（Google）、畳み込みなしの革命、2020、G検定2024追加最重要<br>
 仕組み：<br>
 ① 画像を16×16のパッチに分割、224→14×14＝196パッチ<br>
@@ -2591,7 +2591,7 @@ Faster R-CNN 2段階の完成形 <br>
 </div>
 
 <div class="term-block" data-title="FPN">
-FPN 特徴ピラミッドネットワーク <br>
+ 特徴ピラミッドネットワーク （FPN）<br>
 開発：2017年リン（Lin）氏ら、現在ほとんどの検出器に標準装備<br>
 問題点：大きな特徴マップは高解像だが浅い、小さな特徴マップは低解像だが深い。従来は小物体の検出が苦手<br>
 解決策：トップダウン経路と横方向結合、深い小さなマップを拡大し浅い大きなマップと足し算<br>
@@ -2627,7 +2627,7 @@ SSD <br>
 </div>
 
 <div class="term-block" data-title="FCN">
-FCN 全畳み込み <br>
+FCN （全畳み込み） <br>
 開発：2014年ロング（Long）氏ら、セグメンテーションの原点<br>
 核心：全結合層を畳み込み層に置換<br>
 特徴：任意サイズの画像を入力し、ピクセル単位の出力を得られる<br>
@@ -2715,7 +2715,7 @@ NAS <br>
 </div>
 
 <div class="term-block" data-title="形態素解析">
-形態素解析  頻出<br>
+形態素解析  <br>
 NLPの最初の関門<br>
 文を単語に切るタスク<br>
 例：私は学生です→私/は/学生/です<br>
@@ -3021,7 +3021,7 @@ GLUEで人間超え SQuADでも人間超え<br>
 </div>
 
 <div class="term-block" data-title="LLM 大規模言語モデル">
-LLM 大規模言語モデル <br>
+LLM（ 大規模言語モデル） <br>
 数百億〜数千億パラメータ規模<br>
 2024年最重要追加 ChatGPTで必須<br>
 ①スケール則 パラメータ増で性能向上<br>
@@ -3079,7 +3079,7 @@ BERT以降のモデル性能比較の標準として使われた
 
 <div class="term-block" data-title="音声認識">
 音声認識 <br>
-音声→文字 ASR G検定王道 必ず出る<br>
+音声→文字 ASR <br>
 例：Siri Alexa OK Google YouTube自動字幕 Zoom文字起こし<br>
 評価：WER Word Error Rate 低いほど良い<br>
 課題：雑音 方言 話者依存に弱い<br>
@@ -3165,7 +3165,7 @@ A-D変換 <br>
 </div>
 
 <div class="term-block" data-title="PCM">
-PCM パルス符号変調 <br>
+PCM （パルス符号変調） <br>
 Pulse Code Modulation 標本化→量子化→符号化 CDはPCM 非圧縮高音質<br>
 試験：A-D変換の代表→PCM CDはPCM<br>
 補足：Pulse Code Modulationの略<br>
@@ -3174,7 +3174,7 @@ Pulse Code Modulation 標本化→量子化→符号化 CDはPCM 非圧縮高音
 </div>
 
 <div class="term-block" data-title="FFT">
-FFT 高速フーリエ変換 <br>
+ 高速フーリエ変換（FFT） <br>
 Fast Fourier Transform 1965年クーリー（Cooley）-テューキー（Tukey）高速化<br>
 時間軸波形→周波数成分に分解 25ms窓でスペクトログラム作成<br>
 人の声は複数周波数の重ね合わせ FFTで分離<br>
@@ -3481,7 +3481,7 @@ CQLはQ値を保守的に見積もることで外挿誤差を抑える
 
 <div class="term-block" data-title="残差強化学習">
 残差強化学習 <br>
-シラバス明記 追加<br>
+補正すること<br>
 従来制御+強化学習の残差を学習<br>
 既存の良い制御器あり その誤差をRLで補正<br>
 例：PID制御で大まか制御 残りの微調整をRLで学習<br>
@@ -3565,12 +3565,12 @@ DCGANはCNNを導入しGANの学習を安定させた
 
 <div class="term-block" data-title="pix2pix">
 pix2pix <br>
-条件付きGAN paired 2016年 イソラ（Isola）<br>
+CGAN（条件付きGAN） paired 2016年 イソラ（Isola）<br>
 学習時にペア必須 線画とカラーのペア必要<br>
 線画→カラー 白黒→カラー セグマップ→風景<br>
 GはU-Net スキップ結合で細部保持 DはPatchGAN局所判定<br>
 長所高精度 短所ペア収集コスト高<br>
-補足：入力と出力のペアを必要とする条件付きGAN<br>
+補足：入力と出力のペアを必要とするCGAN（条件付きGAN）<br>
 PatchGANは画像を局所的なパッチに分けて真偽を判定する
 </div>
 
@@ -3795,7 +3795,7 @@ Diffusion Modelの登場で品質が大幅に向上した
 </div>
 
 <div class="term-block" data-title="Visual Question Answering (VQA)">
-Visual Question Answering (VQA) <br>
+ VQA（Visual Question Answering） <br>
 定義：画像についての質問に答えるタスク<br>
 例：画像を見せて「何匹の犬がいる？」「左の人は何してる？」→「2匹」「スマホを見ている」<br>
 難易度：画像理解+言語理解+推論が必要 最も人間に近いタスク<br>
@@ -4085,7 +4085,7 @@ Corpus（複数形：corpora）。自然言語処理や言語研究のために�
 <div class="term-block" data-title="データリーケージ">
 データリーケージ <br>
 Data Leakage（データ漏洩）<br>
-定義：本来であれば推論時・予測時に知り得ない情報（テストデータの情報、未来時点のデータ、目的変数と直結する代理変数など）が、モデルの学習過程や特徴量作成に混入してしまう現象<br>
+定義：本来であれば推論時・予測時に知ることのできない情報（テストデータの情報、未来時点のデータ、目的変数と直結する代理変数など）が、モデルの学習過程や特徴量作成に混入してしまう現象<br>
 例1：時系列予測で、未来の時点を含む情報や統計量を過去データの予測特徴量に混ぜてしまう<br>
 例2：前処理（スケーリングや欠損補完、特徴量選択など）を訓練データとテストデータを分ける前に全データで行ってしまう、あるいは同一グループ・同一人物のデータが訓練とテストの両方に分かれてモデルが個体IDを暗記してしまう<br>
 結果：交差検証や評価指標上のスコアが不自然に高く（過大評価）なる一方、実際の未知データや本番環境では期待通りの精度が出ない<br>
