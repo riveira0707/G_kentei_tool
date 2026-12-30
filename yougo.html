@@ -673,11 +673,30 @@ SVM <br>
 カーネルトリックで非線形も可能
 </div>
 
-<div class="term-block" data-title="カーネル / カーネルトリック">
-カーネル / カーネルトリック <br>
-低次元で分離できないデータを高次元に写像して線形分離する<br>
-高次元で直接計算せず、カーネル関数による内積計算だけで効率化
+<div class="term-block" data-title="カーネルトリック">
+カーネルトリック <br>
+定義：低次元では線形分離できないデータを、高次元空間へ写像して線形分離可能にする手法<br>
+仕組み：高次元空間で直接計算せず、カーネル関数による内積計算だけで等価な結果を得る<br>
+効果：非線形な分類・回帰を、高次元の特徴量を明示的に計算せず効率的に扱える<br>
+関係：SVM（サポートベクターマシン）の非線形化の中心的な仕組み<br>
+カーネル法としてSVM以外の手法にも応用される<br>
+試験：低次元で分離不能→高次元に写像→カーネルトリック<br>
+補足：代表的なカーネルに線形・多項式・RBF（ガウス）カーネルがある<br>
+カーネル行列の計算コストはサンプル数の2乗に比例する点に注意
 </div>
+
+<div class="term-block" data-title="カーネル関数">
+カーネル関数<br>
+定義：2つのデータ点の類似度を計算する関数で、高次元特徴空間における内積と等価<br>
+仕組み：入力x, x'からK(x, x')を計算し、明示的な高次元写像なしに内積を求める<br>
+効果：非線形な関係を、高次元特徴量を直接計算せず扱える<br>
+関係：カーネルトリックの前提となる関数<br>
+SVM・カーネルPCA・ガウス過程などで利用される<br>
+試験：類似度を内積として計算→カーネル関数<br>
+補足：代表例に線形・多項式・RBF（ガウス）カーネルがある<br>
+正定値カーネルであることがカーネルトリック成立の条件
+</div>
+
 
 <div class="term-block" data-title="マージン最大化">
 マージン最大化 <br>
@@ -1049,7 +1068,7 @@ AUC：ROC曲線下の面積。1に近いほど良いモデル、0.5はランダ�
 </div>
 
 
-<div class="term-block" data-title="平均二乗誤差関数 MSE">
+<div class="term-block" data-title="MSE（平均二乗誤差関数）">
 平均二乗誤差関数 MSE <br>
 Mean Squared Error 回帰モデルの予測誤差を評価する指標<br>
 定義：(予測−正解)の2乗の平均<br>
@@ -1058,7 +1077,7 @@ Mean Squared Error 回帰モデルの予測誤差を評価する指標<br>
 </div>
 
 
-<div class="term-block" data-title="二乗平均平方根誤差 RMSE">
+<div class="term-block" data-title="RMSE（二乗平均平方根誤差）">
 二乗平均平方根誤差 RMSE <br>
 Root Mean Squared Error 回帰モデルの予測誤差を評価する指標<br>
 定義：MSEの平方根<br>
@@ -1066,7 +1085,7 @@ Root Mean Squared Error 回帰モデルの予測誤差を評価する指標<br>
 注意：MSEと同様に外れ値の影響を受けやすい
 </div>
 
-<div class="term-block" data-title="平均絶対値誤差 MAE">
+<div class="term-block" data-title="MAE（平均絶対値誤差）">
 平均絶対値誤差 MAE <br>
 Mean Absolute Error 回帰モデルの予測誤差を評価する指標<br>
 定義：(予測−正解)の絶対値の平均<br>
@@ -1075,7 +1094,7 @@ Mean Absolute Error 回帰モデルの予測誤差を評価する指標<br>
 </div>
 
 
-<div class="term-block" data-title="赤池情報量規準 AIC">
+<div class="term-block" data-title="AIC（赤池情報量規準）">
  AIC（赤池情報量規準） <br>
 提唱：赤池弘次<br>
 定義：−2×対数尤度＋2×パラメータ数<br>
@@ -1083,7 +1102,7 @@ Mean Absolute Error 回帰モデルの予測誤差を評価する指標<br>
 考え方：パラメータ数（複雑さ）にペナルティを与え、過学習を避ける
 </div>
 
-<div class="term-block" data-title="ベイズ情報量規準 BIC">
+<div class="term-block" data-title="BIC（ベイズ情報量規準）">
  BIC（ベイズ情報量規準） <br>
 提唱：シュワルツ（Schwarz）。シュワルツ情報量規準とも呼ぶ<br>
 定義：−2×対数尤度＋log(n)×パラメータ数<br>
@@ -1206,7 +1225,7 @@ Leaky ReLU関数 <br>
 例：正解1で予測0.1なら−log0.1≒2.3（自然対数）で大きな損失
 </div>
 
-<div class="term-block" data-title="カルバック・ライブラー情報量 KL">
+<div class="term-block" data-title="KLダイバージェンス（カルバック・ライブラー情報量）">
  KLダイバージェンス（カルバック・ライブラー情報量） <br>
 人名：カルバック（Kullback）、ライブラー（Leibler）<br>
 定義：2つの確率分布の違いを測る指標<br>
@@ -1457,7 +1476,7 @@ SGDのノイズは確率的な揺らぎで<br>
 非常に時間がかかる
 </div>
 
-<div class="term-block" data-title="確率的勾配降下法 SGD">
+<div class="term-block" data-title="SGD（確率的勾配降下法）">
 確率的勾配降下法 SGD <br>
 定義：1データごとに勾配計算して更新<br>
 特徴：高速、ノイズで局所解脱出可能<br>
@@ -1707,7 +1726,7 @@ G検定ではどちらの用語も出題されるため<br>
 定義：画像などの入力データに対してフィルタを滑らせて特徴を抽出する層 1989年<br>
 仕組み：入力の局所的な領域にカーネル（フィルタ）を適用し<br>
 重み付き和を計算して特徴マップを生成する<br>
-同じフィルタを複数の位置で使い、重みを共有する<br>
+同じフィルタを複数の位置で使い、重みを共有（場所をずらしても同じ重みで使いまわす）する<br>
 効果：局所的な特徴（エッジ・模様など）を効率的に抽出できる<br>
 関係：CNN（畳み込みニューラルネットワーク）の基本構成要素<br>
 LeNetやAlexNet以降の画像認識モデルで広く採用<br>
@@ -1736,7 +1755,7 @@ Dilated Convolution <br>
 同じフィルタサイズでより広い範囲をカバーできる
 </div>
 
-<div class="term-block" data-title="Atrous Convolution">
+<div class="term-block" data-title="Atrous Convolution（Atrous畳み込み）">
 Atrous Convolution <br>
 定義：Dilated Convolutionと同義<br>
 関係：Atrous=Dilated、同じもの別名　Atrous畳み込み<br>
@@ -1852,7 +1871,7 @@ RNN・Transformer→レイヤー正規化<br>
 背景情報を活かしたいタスクで使われることがある
 </div>
 
-<div class="term-block" data-title="グローバルアベレージプーリング GAP">
+<div class="term-block" data-title="GAP（グローバルアベレージプーリング）">
  GAP（グローバルアベレージプーリング） <br>
 定義：特徴マップ全体の平均を取る<br>
 効果：全結合層の代わり、パラメータ削減<br>
@@ -1898,7 +1917,7 @@ Recurrent Layer 別名：再帰結合層（回帰と再帰は同じ意味の訳�
 </div>
 
 
-<div class="term-block" data-title="リカレントニューラルネットワーク RNN">
+<div class="term-block" data-title="RNN（リカレントニューラルネットワーク）">
  RNN（リカレントニューラルネットワーク） <br>
 定義：回帰結合層を含むネットワークの総称<br>
 仕組み：時刻tの出力が時刻t+1の入力に使われる<br>
@@ -1962,7 +1981,7 @@ BPTT <br>
 戻す場所の違いが試験で問われやすい
 </div>
 
-<div class="term-block" data-title="双方向RNN Bidirectional RNN">
+<div class="term-block" data-title="双方向RNN（Bidirectional RNN）">
 双方向RNN （Bidirectional RNN） <br>
 定義：過去→未来と未来→過去の2方向から学習<br>
 効果：前後の文脈両方活用、精度向上<br>
@@ -2163,7 +2182,7 @@ AEを積み重ねる<br>
 ディープラーニングの歴史として出題される
 </div>
 
-<div class="term-block" data-title="変分オートエンコーダ VAE">
+<div class="term-block" data-title="VAE（変分オートエンコーダ）">
  VAE （変分オートエンコーダ） <br>
 生成モデルとしてのAE<br>
 通常AE：潜在空間はただの数値<br>
@@ -2768,7 +2787,7 @@ RoIAlign：量子化誤差を解消し、ピクセル精度を向上<br>
 分類・矩形補正・マスク予測を並列に行うマルチタスク構造
 </div>
 
-<div class="term-block" data-title="OpenPose 詳細">
+<div class="term-block" data-title="OpenPose">
 OpenPose  <br>
 開発：2017年CMU（カーネギーメロン大学）ツァオ（Cao）氏ら、複数人リアルタイム姿勢推定の王道<br>
 仕組み：<br>
@@ -2945,7 +2964,7 @@ G検定頻出のNLP応用例<br>
 語彙が増えるほど次元が増え計算コストも増大する
 </div>
 
-<div class="term-block" data-title="BoW Bag of Words">
+<div class="term-block" data-title="BoW（Bag of Words）">
 BoW （Bag of Words） <br>
 文書表現の基礎 単語の出現回数で文書を表現<br>
 仕組み：文書を単語の出現回数ベクトルで表現<br>
@@ -3102,7 +3121,7 @@ GLUEで人間超え SQuADでも人間超え<br>
 事前学習とファインチューニングの2段階で使う
 </div>
 
-<div class="term-block" data-title="LLM 大規模言語モデル">
+<div class="term-block" data-title="LLM（大規模言語モデル）">
 LLM（ 大規模言語モデル） <br>
 数百億〜数千億パラメータ規模<br>
 2024年最重要追加 ChatGPTで必須<br>
@@ -3130,7 +3149,7 @@ Few-shotで高性能 推論能力高い<br>
 推論能力の高さが特徴として報告されている
 </div>
 
-<div class="term-block" data-title="GPT-3/4">
+<div class="term-block" data-title="GPT-3/GPT-4">
 GPT-3/4 <br>
 OpenAI 1750億〜 ChatGPT基盤<br>
 試験：GPTはOpenAI<br>
@@ -3255,7 +3274,7 @@ Pulse Code Modulation 標本化→量子化→符号化 CDはPCM 非圧縮高音
 デジタルデータに変換する方式の代表例
 </div>
 
-<div class="term-block" data-title="FFT">
+<div class="term-block" data-title="高速フーリエ変換（FFT）">
  高速フーリエ変換（FFT） <br>
 Fast Fourier Transform 1965年クーリー（Cooley）-テューキー（Tukey）高速化<br>
 時間軸波形→周波数成分に分解 25ms窓でスペクトログラム作成<br>
@@ -3305,7 +3324,7 @@ Mel-Frequency Cepstrum Coefficients ほぼ100%これ使う<br>
 DCTで次元を圧縮して扱いやすくする
 </div>
 
-<div class="term-block" data-title="HMM">
+<div class="term-block" data-title="HMM（隠れマルコフモデル）">
 HMM（隠れマルコフモデル） <br>
 2010年まで主流<br>
 音素遷移を確率モデル化<br>
@@ -3504,7 +3523,7 @@ RLHFとセットで試験頻出<br>
 より役立つ安全な応答を実現する
 </div>
 
-<div class="term-block" data-title="MARL 複数エージェント">
+<div class="term-block" data-title="MARL">
 MARL  <br>
 Multi-Agent RL 複数エージェント環境<br>
 協力：共通報酬 OpenAI Five 5人協力<br>
@@ -3634,7 +3653,7 @@ sim2realのReality Gap対策 2017年 OpenAI<br>
 要約や対話などの文章を生成するタスク
 </div>
 
-<div class="term-block" data-title="AutoEncoder オートエンコーダ">
+<div class="term-block" data-title="AutoEncoder（オートエンコーダ）">
 AutoEncoder (オートエンコーダ) <br>
 教師なし学習が代表 入力自身が正解 Encoder x→z圧縮 Decoder z→x'復元<br>
 再構成誤差||x-x'||最小化 zが本質特徴<br>
